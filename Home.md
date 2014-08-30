@@ -114,8 +114,33 @@ The return type of the `Reflect` methods is guaranteed to be compatible with the
 
 ### Control the this-binding of accessors
 
-The `Reflect.get` and `Reflect.set` methods accept as a last optional argument a `receiver` parameter that allows you to explicitly set the `this`-binding when the property that you get/set is an accessor.
+In ES5 it's fairly easy to do a generic property access or property update. For instance:
+
+```javascript
+var name = ... // get property name as a string
+obj[name] // generic property lookup
+obj[name] = value // generic property update
+```
+
+The `Reflect.get` and `Reflect.set` methods allow you to do the same thing, but additionally accept as a last optional argument a `receiver` parameter that allows you to explicitly set the `this`-binding when the property that you get/set is an accessor:
+
+```javascript
+var name = ... // get property name as a string
+Reflect.get(obj, name, wrapper) // if obj[name] is an accessor, it gets run with `this === wrapper`
+Reflect.set(obj, name, value, wrapper)
+```
+
+This is occasionally useful when you're wrapping `obj` and you want any self-sends within the accessor to get re-routed to your wrapper, e.g. if `obj` is defined as:
+
+```javascript
+var obj = {
+  get foo() { return this.bar(); },
+  bar: function() { ... }
+}
+```
+
+Calling `Reflect.get(obj, "foo", wrapper)` will cause the `this.bar()` call to get rerouted to `wrapper`.
 
 ### Avoid legacy `__proto__`
 
-`Reflect.getPrototypeOf` and `Reflect.setPrototypeOf` are the new ES6-compliant way of querying or updating an object's prototype. Say goodbye to ugly `__proto__`.
+On some browsers, `__proto__` is defined as a special property that gives access to an object's prototype. ES5 standardized a new method `Object.getPrototypeOf(obj)` to query the prototype. `Reflect.getPrototypeOf(obj)` does exactly the same, except that `Reflect` also defines a corresponding `Reflect.setPrototypeOf(obj, newProto)` to set the object's prototype. This is the new ES6-compliant way of updating an object's prototype.
