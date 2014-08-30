@@ -44,7 +44,7 @@ if (Reflect.defineProperty(obj, name, desc)) {
 }
 ```
 
-Other methods that return such a boolean success status are `Reflect.set` (to update a property) and `Reflect.deleteProperty` (to delete a property).
+Other methods that return such a boolean success status are `Reflect.set` (to update a property) and `Reflect.deleteProperty` (to delete a property) and `Reflect.preventExtensions` (to make an object non-extensible).
 
 ### First-class operations
 
@@ -111,3 +111,11 @@ var loggedObj = new Proxy(obj, {
 ```
 
 The return type of the `Reflect` methods is guaranteed to be compatible with the return type of the `Proxy` traps.
+
+### Control the this-binding of accessors
+
+TODO
+
+### Avoid legacy `__proto__`
+
+TODO
