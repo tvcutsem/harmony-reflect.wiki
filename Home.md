@@ -44,7 +44,7 @@ if (Reflect.defineProperty(obj, name, desc)) {
 }
 ```
 
-Other methods that return such a boolean success status are `Reflect.set` (to update a property) and `Reflect.deleteProperty` (to delete a property) and `Reflect.preventExtensions` (to make an object non-extensible).
+Other methods that return such a boolean success status are `Reflect.set` (to update a property), `Reflect.deleteProperty` (to delete a property), `Reflect.preventExtensions` (to make an object non-extensible) and `Reflect.setPrototypeOf` (to update an object's prototype link).
 
 ### First-class operations
 
@@ -114,8 +114,8 @@ The return type of the `Reflect` methods is guaranteed to be compatible with the
 
 ### Control the this-binding of accessors
 
-TODO
+The `Reflect.get` and `Reflect.set` methods accept as a last optional argument a `receiver` parameter that allows you to explicitly set the `this`-binding when the property that you get/set is an accessor.
 
 ### Avoid legacy `__proto__`
 
-TODO
+`Reflect.getPrototypeOf` and `Reflect.setPrototypeOf` are the new ES6-compliant way of querying or updating an object's prototype. Say goodbye to ugly `__proto__`.
