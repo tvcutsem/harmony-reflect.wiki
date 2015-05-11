@@ -11,9 +11,11 @@ This library does two things:
 
 ## Proxy
 
-[Proxy objects](http://soft.vub.ac.be/~tvcutsem/invokedynamic/proxies_tutorial) are a new feature of ECMAScript 6 that allow developers to write generic wrappers. As of august 2014, they are supported in Chrome (behind a [flag](chrome://flags/#enable-javascript-harmony), Firefox and node.js (using `node --harmony`). Chrome and node.js define a `Proxy` object that is not up-to-date with the latest ES6 draft. This library patches the `Proxy` object to follow the latest spec.
+[Proxy objects](http://soft.vub.ac.be/~tvcutsem/invokedynamic/proxies_tutorial) are a new feature of ECMAScript 6 that allow developers to write generic wrappers. 
 
-Since proxies are not yet widely supported on the client-side, this library is currently most useful when you're doing server-side development with node.js and want to start using ES6 proxies in node today.
+Since proxies are not yet widely supported on the client-side, this library is currently most useful when you're doing server-side development with node.js and want to start using ES6 proxies in node today. node.js (and the v8 engine on which it is based), when invoked using the `--harmony` flag, is still providing an older version of the `Proxy` object that is not up-to-date with the latest ES6 draft. This library patches the `Proxy` object to follow the latest ES6 spec.
+
+To track browser-side compatibility of ES6 Proxies, see [kangax's ES6 compatibility table](https://kangax.github.io/compat-table/es6/#Proxy).
 
 ## Reflect
 
